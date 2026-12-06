@@ -1,151 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Primary SEO -->
-  <title>How to Cut AI Compute Costs by 60% | GPU Rental Tips | Great Vision Tech</title>
-  <meta name="description" content="Practical strategies to reduce AI compute costs: choose the right GPU tier, optimize batch size, use spot pricing and leverage token APIs instead of self-hosting LLMs." />
-  <meta name="keywords" content="cut AI compute costs, cheap GPU rental, reduce LLM costs, AI cost optimization, GPU cost saving, affordable AI compute" />
-  <meta name="author" content="Great Vision Technology Pte. Ltd." />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-  <link rel="canonical" href="https://www.greatvision.net/blog-cut-compute-costs.html" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Great Vision Technology" />
-  <meta property="og:title" content="How to Cut AI Compute Costs by 60%" />
-  <meta property="og:description" content="Practical strategies to reduce AI compute costs with GPU rental and token APIs." />
-  <meta property="og:url" content="https://www.greatvision.net/blog-cut-compute-costs.html" />
-  <meta property="og:image" content="https://www.greatvision.net/img/og-cover.png" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="How to Cut AI Compute Costs by 60%" />
-  <meta name="twitter:description" content="Practical strategies to reduce AI compute costs with GPU rental and token APIs." />
-  <meta name="twitter:image" content="https://www.greatvision.net/img/og-cover.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
-  <style>
-    .article-content { max-width: 720px; margin: 0 auto; }
-    .article-content h2 { color: var(--text-primary); font-size: 1.3rem; margin: 40px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .article-content h3 { color: var(--text-primary); font-size: 1.05rem; margin: 24px 0 10px; }
-    .article-content p { font-size: 0.95rem; margin-bottom: 16px; line-height: 1.8; }
-    .article-content ul, .article-content ol { padding-left: 24px; margin-bottom: 16px; }
-    .article-content li { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.7; }
-    .article-content strong { color: var(--text-primary); }
-    .article-meta { display: flex; gap: 16px; align-items: center; margin-bottom: 32px; flex-wrap: wrap; }
-    .tip-number { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--accent); color: #fff; border-radius: 50%; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; margin-right: 4px; }
-  </style>
-</head>
-<body>
-
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="nav-logo">GREAT VISION <span>TECH</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="gpu-rental.html">GPU Rental</a></li>
-        <li><a href="token-supply.html">Token Supply</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
-      </ul>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="page-hero" style="padding-bottom: 40px;">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="index.html">Home</a>
-        <span>/</span>
-        <a href="blog.html">Blog</a>
-        <span>/</span>
-        <span>Cut Compute Costs</span>
-      </div>
-      <span class="section-tag">Cost Tips</span>
-      <h1 style="max-width: 720px; margin: 16px auto;">Cut Your AI Compute Costs: 5 Quick Wins for Developers</h1>
-    </div>
-  </div>
-
-  <section>
-    <div class="container">
-      <div class="article-content">
-        <div class="article-meta">
-          <span class="blog-tag">Cost Tips</span>
-          <span style="font-size: 0.8rem; color: var(--text-muted);">February 2025</span>
-          <span style="font-size: 0.8rem; color: var(--text-muted);">4 min read</span>
-        </div>
-
-        <p>GPU compute is one of the biggest expenses for AI developers. The good news: with a few smart techniques, you can often cut costs by 30–60% without sacrificing model quality. Here are five practical wins.</p>
-
-        <h2>1. Use QLoRA Instead of Full Fine-Tuning</h2>
-        <p>QLoRA (Quantized Low-Rank Adaptation) lets you fine-tune large models using a fraction of the VRAM required for full fine-tuning. A 70B model that would require 8× A100s for full fine-tuning can often be QLoRA fine-tuned on a single A100 80GB.</p>
-        <ul>
-          <li>Use <strong>bitsandbytes</strong> for 4-bit quantization.</li>
-          <li>Combine with <strong>PEFT</strong> library for LoRA adapters.</li>
-          <li>Typical VRAM reduction: 60–75% vs full fine-tuning.</li>
-        </ul>
-
-        <h2>2. Enable Gradient Checkpointing</h2>
-        <p>Gradient checkpointing trades compute for memory by recomputing activations during the backward pass instead of storing them. This reduces peak VRAM usage by up to 60%, allowing larger batch sizes or larger models on the same GPU.</p>
-        <div class="code-block">model.gradient_checkpointing_enable()</div>
-
-        <h2>3. Choose the Right GPU Tier for Your Workload</h2>
-        <p>Not every job needs an H100. Match GPU tier to workload:</p>
-        <ul>
-          <li><strong>RTX 4090:</strong> Inference, small model testing, ≤7B fine-tuning with QLoRA.</li>
-          <li><strong>A100 40GB:</strong> Mid-size models (13B–34B) with QLoRA.</li>
-          <li><strong>A100 80GB:</strong> Large models (70B) with QLoRA, or full fine-tuning of smaller models.</li>
-          <li><strong>H100:</strong> Only when you need maximum throughput or training 70B+ at full precision.</li>
-        </ul>
-
-        <h2>4. Use Mixed Precision Training (bf16/fp16)</h2>
-        <p>Training in bf16 or fp16 instead of fp32 cuts memory usage roughly in half and speeds up computation on modern GPUs. Most modern training frameworks support this out of the box.</p>
-        <div class="code-block">training_args = TrainingArguments(bf16=True, ...)</div>
-
-        <h2>5. Optimize Your Billing Tier</h2>
-        <p>If you're running long jobs, monthly billing is significantly cheaper than hourly rates. Plan your experiments in batches and switch to monthly plans for sustained workloads. Also:</p>
-        <ul>
-          <li>Run experiments during off-peak hours when possible.</li>
-          <li>Use spot/preemptible instances for fault-tolerant training jobs.</li>
-          <li>Ask about student or bulk discounts — many providers offer them.</li>
-        </ul>
-
-        <div class="highlight-box" style="margin-top: 32px;">
-          <p><strong>Quick win summary:</strong> QLoRA + gradient checkpointing + bf16 + right GPU tier = typically 40–60% cost reduction with minimal quality loss.</p>
-        </div>
-
-        <div style="margin-top: 48px; padding: 28px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);">
-          <h3 style="color: var(--text-primary); margin-bottom: 8px;">Need Affordable GPU Compute?</h3>
-          <p style="margin-bottom: 16px;">We offer competitive rates on A100 and H100 GPUs with flexible billing. Student and bulk discounts available.</p>
-          <a href="contact.html" class="btn btn-primary">Get a Custom Quote →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top: 1px solid var(--border); padding-top: 24px;">
-        <p>© 2025 GREAT VISION TECHNOLOGY PTE. LTD · All rights reserved.</p>
-        <div class="footer-bottom-links">
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Reduce AI Token Costs | Great Vision</title><meta name="description" content="Improve AI token unit economics with feature-level measurements, focused prompts, model evaluation and clear bulk purchasing terms—not unverified discount claims.">
+<meta name="author" content="GREAT VISION TECHNOLOGY PTE. LTD"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><meta name="theme-color" content="#fbf6ed">
+<link rel="canonical" href="https://www.greatvision.net/blog-cut-compute-costs.html"><link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Great Vision"><meta property="og:locale" content="en_US"><meta property="og:title" content="How to Reduce AI Token Costs | Great Vision"><meta property="og:description" content="Improve AI token unit economics with feature-level measurements, focused prompts, model evaluation and clear bulk purchasing terms—not unverified discount claims."><meta property="og:url" content="https://www.greatvision.net/blog-cut-compute-costs.html"><meta property="og:image" content="https://www.greatvision.net/assets/og-cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Great Vision: AI token supply. Built for scale.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Reduce AI Token Costs | Great Vision"><meta name="twitter:description" content="Improve AI token unit economics with feature-level measurements, focused prompts, model evaluation and clear bulk purchasing terms—not unverified discount claims."><meta name="twitter:image" content="https://www.greatvision.net/assets/og-cover.jpg"><meta name="twitter:image:alt" content="Great Vision AI token supply for high-volume business teams">
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.greatvision.net/#organization",
+      "name": "GREAT VISION TECHNOLOGY PTE. LTD",
+      "alternateName": "Great Vision",
+      "url": "https://www.greatvision.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.greatvision.net/assets/logo.svg"
+      },
+      "email": "info@great-vision.com",
+      "description": "Singapore-based AI token procurement for high-volume Bot, SaaS, Agent/RAG and enterprise teams.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "112 Robinson Road #03-01",
+        "addressLocality": "Singapore",
+        "postalCode": "068902",
+        "addressCountry": "SG"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "info@great-vision.com",
+        "availableLanguage": [
+          "English",
+          "Chinese"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.greatvision.net/#website",
+      "url": "https://www.greatvision.net/",
+      "name": "Great Vision",
+      "publisher": {
+        "@id": "https://www.greatvision.net/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.greatvision.net/blog-cut-compute-costs.html#webpage",
+      "url": "https://www.greatvision.net/blog-cut-compute-costs.html",
+      "name": "How to Reduce AI Token Costs | Great Vision",
+      "description": "Improve AI token unit economics with feature-level measurements, focused prompts, model evaluation and clear bulk purchasing terms—not unverified discount claims.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.greatvision.net/#website"
+      },
+      "about": {
+        "@id": "https://www.greatvision.net/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.greatvision.net/blog-cut-compute-costs.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.greatvision.net/blog-cut-compute-costs.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.greatvision.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://www.greatvision.net/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to reduce AI token costs without losing product quality",
+          "item": "https://www.greatvision.net/blog-cut-compute-costs.html"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.greatvision.net/blog-cut-compute-costs.html#article",
+      "headline": "How to reduce AI token costs without losing product quality",
+      "description": "Improve AI token unit economics with feature-level measurements, focused prompts, model evaluation and clear bulk purchasing terms—not unverified discount claims.",
+      "mainEntityOfPage": {
+        "@id": "https://www.greatvision.net/blog-cut-compute-costs.html#webpage"
+      },
+      "dateModified": "2026-12-06",
+      "datePublished": "2026-12-06",
+      "author": {
+        "@id": "https://www.greatvision.net/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.greatvision.net/#organization"
+      },
+      "image": "https://www.greatvision.net/assets/og-cover.jpg",
+      "inLanguage": "en"
+    }
+  ]
+}</script>
+<script src="js/main.js" defer></script>
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container nav-inner"><a class="brand" href="index.html" aria-label="Great Vision home"><span class="brand-mark" aria-hidden="true">g<span>v</span></span><span class="brand-name">GREAT VISION<small>AI TOKEN SUPPLY</small></span></a><button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button><nav id="primary-nav" class="nav-links" aria-label="Main navigation"><a href="token-supply.html">Model access</a><a href="solutions.html">Who we serve</a><a href="blog.html" aria-current="page">Insights</a><a href="faq.html">FAQ</a><a class="button button-small nav-contact" href="contact.html">Get a volume quote <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></nav></div></header><main id="main"><section class="article-hero"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="blog.html">Insights</a><span aria-hidden="true">/</span><span>How to reduce AI token costs without losing product quality</span></nav><span class="eyebrow">UNIT ECONOMICS</span><h1>How to reduce AI token costs without losing product quality</h1><div class="article-meta"><span>Great Vision editorial</span><span>Updated <time datetime="2026-12-06">December 06, 2026</time></span><span>5 min read</span></div><p class="lead">Improve AI token unit economics with feature-level measurements, focused prompts, model evaluation and clear bulk purchasing terms—not unverified discount claims.</p></div></section><section class="section"><div class="container article-layout"><aside class="article-toc"><span class="eyebrow">IN THIS GUIDE</span><a href="#part-1">Measure cost per successful outcome</a><a href="#part-2">Break down usage by feature</a><a href="#part-3">Keep prompts and retrieved context focused</a><a href="#part-4">Control output length and runaway workflows</a><a href="#part-5">Evaluate model routing before adopting it</a><a href="#part-6">Buy against a realistic forecast</a></aside><article class="article-prose"><section id="part-1"><h2>Measure cost per successful outcome</h2><p>A lower per-token rate does not necessarily mean a cheaper product. If a model needs more attempts or longer prompts, total consumption can increase. Record task success, input/output tokens, retries and latency for representative workflows. Compare cost per completed conversation, useful summary or resolved support request, not just a provider’s headline unit price.</p></section><section id="part-2"><h2>Break down usage by feature</h2><p>Feature-level data is more actionable than a single monthly bill. Separate chat, document processing, classification and agent tasks. Find which features consume the most input and which produce the longest outputs. Give engineering and product teams the same usage view so cost decisions account for customer experience as well as procurement.</p></section><section id="part-3"><h2>Keep prompts and retrieved context focused</h2><p>Remove repeated instructions and unrelated context, but test the effect on answer quality. In retrieval-augmented systems, improve retrieval relevance before expanding prompt size. Shorter prompts may save tokens, yet overly aggressive trimming can increase retries. Changes should be judged on complete workflows, not on prompt length alone.</p></section><section id="part-4"><h2>Control output length and runaway workflows</h2><p>Use output limits and task-specific response instructions where the chosen model supports them. For agents, define sensible stopping conditions, retry policies and limits on model calls. Monitor how often these limits interrupt legitimate tasks. A guardrail that forces users to restart a workflow can move costs rather than reduce them.</p></section><section id="part-5"><h2>Evaluate model routing before adopting it</h2><p>Different product tasks may justify different model variants. Test candidate models against a representative dataset, including failure cases. Keep quality and latency requirements explicit. Routing a task to a less expensive model is useful only when the result remains fit for purpose. Do not assume that every model family shares the same capabilities or billing behavior.</p></section><section id="part-6"><h2>Buy against a realistic forecast</h2><p>Bulk procurement can be worth discussing when usage is recurring, but the full terms matter. Confirm rates, expiry, minimum commitments and replenishment before buying. Avoid excessive unused balances and compare offers with the same model variant and delivery scope. Use measured input/output demand to request a volume quote rather than relying on a broad promise of savings.</p></section><div class="callout"><h2>Turn your forecast into a procurement brief</h2><p>Bring your model variants, monthly volume and operational requirements to a purchasing conversation.</p><a class="text-link" href="contact.html">Request a volume quote <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a></div><a class="text-link" href="blog-token-procurement.html">Continue reading <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><p class="fine-print">General planning guidance, not a model-provider specification or a commercial offer. Confirm actual rates, capabilities and terms for your arrangement.</p></article></div></section></main><footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">g<span>v</span></span><span class="brand-name">GREAT VISION<small>AI TOKEN SUPPLY</small></span></a><p>AI token procurement for teams<br>building at production scale.</p><a class="email-link" href="mailto:info@great-vision.com">info@great-vision.com <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a><div class="socials"><button type="button" class="social-button" data-social="YouTube" aria-label="YouTube: request our official link" title="Request our official YouTube link"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="5"/><path d="m10 9 5 3-5 3V9Z"/></svg></button><button type="button" class="social-button" data-social="X" aria-label="X: request our official link" title="Request our official X link"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 3 16 18M20 3 4 21M4 3h5l11 18h-5L4 3Z"/></svg></button><button type="button" class="social-button" data-social="LinkedIn" aria-label="LinkedIn: request our official link" title="Request our official LinkedIn link"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9v11M5 4v.01M10 20V9m0 5c0-7 8-6 8 0v6"/></svg></button><button type="button" class="social-button" data-social="Discord" aria-label="Discord: request our official link" title="Request our official Discord link"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6c4-2 10-2 14 0l3 12c-2 2-4 3-6 3l-1-2M9 19l-1 2c-2 0-4-1-6-3L5 6Zm2 7h.01M17 13h.01M7 17c3 2 7 2 10 0"/></svg></button></div><span class="social-note">Official social links available on request.</span></div><div class="footer-column"><h2>Token supply</h2><a href="token-supply.html">Model families</a><a href="contact.html">Volume quotes</a><a href="faq.html">Procurement FAQ</a><a href="blog.html">Insights & guides</a></div><div class="footer-column"><h2>Who we serve</h2><a href="ai-tokens-for-bots.html">Bot teams</a><a href="ai-tokens-for-saas.html">SaaS companies</a><a href="ai-tokens-for-agents-rag.html">Agent & RAG companies</a><a href="enterprise-ai-tokens.html">Enterprise teams</a></div><div class="footer-column"><h2>Company</h2><a href="about.html">About Great Vision</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div></div><div class="footer-bottom"><p>© 2026 GREAT VISION TECHNOLOGY PTE. LTD</p><p>112 Robinson Road #03-01 · Singapore 068902</p></div></div></footer><div id="notice" class="notice" role="status" aria-live="polite"></div></body></html>
