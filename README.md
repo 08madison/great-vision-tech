@@ -2,7 +2,7 @@
 
 English website for GREAT VISION TECHNOLOGY PTE. LTD, Singapore. The site focuses on quote-based AI model token procurement for Telegram/AI Bot teams, AI SaaS companies, AI Agent/RAG companies and large enterprises.
 
-Model families customers can discuss: DeepSeek, Qwen, Kimi, Doubao, Hunyuan and MiniMax. Exact variants, delivery, region availability and commercial terms are confirmed in a written quote. No official provider affiliation, fixed price or guaranteed discount is implied.
+Supported models: Claude, Gemini, DeepSeek, Kimi and Seedance. The core business advantage is access to stable, high-purity API key resources. Exact variants, key allocation, delivery, region availability and commercial terms are confirmed in a written quote. Seedance is a video generation model; video usage and billing units are scoped separately from text tokens. No provider affiliation, numerical purity score, fixed uptime or unrestricted-access guarantee is implied.
 
 ## Architecture
 

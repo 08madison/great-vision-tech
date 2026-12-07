@@ -75,14 +75,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const team = audience.options[audience.selectedIndex].text;
       const models = data.getAll('models').join(', ') || 'To be discussed';
       const body = [
-        'AI TOKEN VOLUME INQUIRY', '',
+        'AI TOKEN & API KEY SUPPLY INQUIRY', '',
         `Name: ${data.get('name')}`, `Work email: ${data.get('email')}`,
         `Company: ${data.get('company')}`, `Team: ${team}`,
         `Model families: ${models}`, `Estimated monthly volume: ${data.get('volume')}`,
         `Target region: ${data.get('region') || 'To be discussed'}`, '',
         'Workload and requirements:', String(data.get('message')), '',
-        'Please confirm specific model variants, input/output rates, delivery arrangement,',
-        'availability, credit validity, replenishment and written commercial terms.'
+        'Please confirm model variants, key resource allocation, quotas, delivery,',
+        'text token rates or video billing units, availability, validity,',
+        'replenishment and written commercial terms.'
       ].join('\n');
       const subject = `Great Vision | AI token quote | ${data.get('company')}`;
       const panel = document.getElementById('inquiry-draft');

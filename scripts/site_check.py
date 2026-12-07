@@ -55,6 +55,13 @@ assert len(manifest) == 16
 pages = {name:Document((ROOT/name).read_text()) for name in manifest}
 assert len({doc.title for doc in pages.values()}) == len(pages), 'Duplicate titles'
 assert len({doc.meta['description'] for doc in pages.values()}) == len(pages), 'Duplicate descriptions'
+supported = ('Claude', 'Gemini', 'DeepSeek', 'Kimi', 'Seedance')
+for name in pages:
+    text = (ROOT/name).read_text()
+    assert not re.search(r'\b(Qwen|Doubao|Hunyuan|MiniMax)\b', text, re.I), f'{name}: removed model remains'
+for name in ('index.html', 'token-supply.html', 'faq.html', 'contact.html'):
+    for model in supported:
+        assert model in ' '.join(pages[name].visible), f'{name}: missing supported model {model}'
 checks = 0
 for name,doc in pages.items():
     assert doc.h1 == 1, f'{name}: expected exactly one H1'

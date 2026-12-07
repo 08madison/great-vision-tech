@@ -2,6 +2,12 @@
 
 The December 2026 redesign focuses on high-volume AI token procurement. It retains the existing domain, GitHub Pages workflow and Google Search Console HTML verification file.
 
+## December 7 model and resource update
+
+The supported list is now Claude, Gemini, DeepSeek, Kimi and Seedance throughout Token Supply, support, homepage, inquiry selections, metadata and structured data. The business positioning supplied by the company emphasizes stable, high-purity API key resources. It does not add purity percentages, dedicated-key claims, source certifications, a fixed uptime SLA or guaranteed immunity from provider restrictions.
+
+Seedance is described as video generation rather than text-only token access. Inquiry copy asks for video count, duration, resolution and the specific billing unit separately from text input/output tokens. Official product reference: https://www.byteplus.com/en/product/seedance (reviewed December 7, 2026). Article publication dates remain December 6; updated content uses the new editorial date.
+
 ## What changed
 
 Sixteen indexable English pages have unique titles, descriptions, canonical URLs, Open Graph and Twitter metadata. They include the homepage, model supply, audience hub, four workload-specific landing pages, three practical guides, insights hub, FAQ, contact, company and legal pages.
