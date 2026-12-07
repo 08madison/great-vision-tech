@@ -10,7 +10,7 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://www.greatvision.net'
-EMAIL = 'info@great-vision.com'
+EMAIL = 'greatvision01@hotmail.com'
 # Change only when publishing a substantive editorial release, not on rebuild.
 DATE = '2026-12-07'
 PUBLISHED_DATE = '2026-12-06'
@@ -89,7 +89,7 @@ FAQ = [
  ('Are rate limits and service levels included?','Token volume is not the same as request throughput. Confirm requests per minute, concurrency, token limits and support expectations separately. A specific uptime guarantee or service credit applies only when agreed in writing.'),
  ('Can you support enterprise procurement requirements?','Share your invoice, contract, security-review and data-handling requirements. We will confirm what is available for the proposed arrangement. No specific certification, data-residency guarantee or contractual commitment is implied by this website.'),
  ('How should I estimate Seedance usage?','Seedance is a video generation model, not a text-only chat model. Describe your expected number of videos, duration, resolution and required variant. Video billing units and any token or credit calculation are model-specific and must be confirmed separately from text input/output pricing.'),
- ('How does the inquiry form work?','The form prepares an email draft in your browser. It does not submit your details to a website backend or automatically send a message. Open the draft in your email app and send it, or copy the inquiry and email info@great-vision.com directly.'),
+ ('How does the inquiry form work?','The form prepares an email draft in your browser. It does not submit your details to a website backend or automatically send a message. Open the draft in your email app and send it, or copy the inquiry and email greatvision01@hotmail.com directly.'),
 ]
 
 def logo():
@@ -237,7 +237,7 @@ privacy_sections=[
  ('3. How we use information','We use information you provide to respond to inquiries, discuss quotes, provide agreed services and meet legal obligations. Do not include production credentials or sensitive customer records in a general inquiry.'),
  ('4. Data sharing and security','We do not sell your personal information. Data may be processed by service providers involved in hosting, email, business administration or delivering an agreed service. We use appropriate measures to safeguard information. Provider-specific data handling for model usage must be assessed separately for the proposed arrangement.'),
  ('5. Cookies and browser storage','The production site does not intentionally set tracking cookies or persist inquiry details in browser storage. Your browser or email application may handle data when you open or send an email draft. Hosting-provider behavior is subject to that provider’s policies.'),
- ('6. Your requests','You may contact us to request access, correction or deletion of personal information you provided, subject to applicable legal requirements. Send privacy-related questions to info@great-vision.com.'),
+ ('6. Your requests','You may contact us to request access, correction or deletion of personal information you provided, subject to applicable legal requirements. Send privacy-related questions to greatvision01@hotmail.com.'),
  ('7. Contact',f'{ORG} · 112 Robinson Road #03-01, Singapore 068902. Email: {EMAIL}.')]
 terms_sections=[
  ('1. Services','We provide AI token and API key resource supply for Claude, Gemini, DeepSeek, Kimi and Seedance. Specific model variants, key allocation, availability, permitted use, billing units and delivery terms are defined in an accepted quote or service agreement. This website does not create a self-service account, process payments or guarantee a particular offering.'),

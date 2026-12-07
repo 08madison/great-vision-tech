@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     noticeTimer = setTimeout(() => node.classList.remove('show'), 6500);
   }
   document.querySelectorAll('[data-social]').forEach(button => {
-    button.addEventListener('click', () => notify(`For our official ${button.dataset.social} link, please email info@great-vision.com. Social URLs have not been published on this site.`));
+    button.addEventListener('click', () => notify(`For our official ${button.dataset.social} link, please email greatvision01@hotmail.com. Social URLs have not been published on this site.`));
   });
 
   const filters = [...document.querySelectorAll('[data-model-filter]')];
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const subject = `Great Vision | AI token quote | ${data.get('company')}`;
       const panel = document.getElementById('inquiry-draft');
       document.getElementById('draft-text').value = body;
-      document.getElementById('draft-email').href = `mailto:info@great-vision.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('draft-email').href = `mailto:greatvision01@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       panel.hidden = false;
       panel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       notify('Your inquiry is prepared—not sent. Open the email draft or copy the text to send it.');
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const text = document.getElementById('draft-text');
       try {
         await navigator.clipboard.writeText(text.value);
-        notify('Inquiry text copied. Paste it into your email and send it to info@great-vision.com.');
+        notify('Inquiry text copied. Paste it into your email and send it to greatvision01@hotmail.com.');
       } catch {
         text.focus();
         text.select();

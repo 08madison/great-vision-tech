@@ -34,4 +34,4 @@ GREAT VISION TECHNOLOGY PTE. LTD
 
 Singapore 068902
 
-Email: info@great-vision.com
+Email: greatvision01@hotmail.com
